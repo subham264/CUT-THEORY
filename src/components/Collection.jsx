@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal.jsx";
 import RevealLine from "./RevealLine.jsx";
@@ -42,9 +43,9 @@ export default function Collection({ savedIds, onToggleSave, onOpenProduct }) {
       <p className="collection-count" aria-live="polite">
         {featured.length} SIGNATURE PIECES
       </p>
-      <a className="outline-button shop-collection-link" href="/shop">
+      <Link className="outline-button shop-collection-link" to="/shop">
         SHOP THE FULL COLLECTION <ArrowUpRight size={17} />
-      </a>
+      </Link>
     </section>
   );
 }

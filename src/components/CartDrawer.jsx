@@ -34,7 +34,14 @@ export default function CartDrawer({ open, items, onClose, onIncrease, onDecreas
           <div className="cart-items">
             {items.map((item) => (
               <div className="cart-item" key={`${item.product.id}-${item.size}`}>
-                <img alt={item.product.name} src={item.product.modelImage ?? item.product.image} />
+                <img
+                  alt={item.product.name}
+                  src={item.product.modelImage ?? item.product.image}
+                  onError={(e) => {
+                    e.target.style.display = "none";
+                    e.target.parentElement.style.background = item.product.colorHex;
+                  }}
+                />
                 <div>
                   <small>{item.product.type}</small>
                   <h3>{item.product.name}</h3>

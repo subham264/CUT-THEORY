@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Menu, Heart, Search, ShoppingBag } from "lucide-react";
 
 export default function Header({ savedCount, bagCount, onOpenMenu, onOpenCart }) {
@@ -22,14 +23,14 @@ export default function Header({ savedCount, bagCount, onOpenMenu, onOpenCart })
         </button>
 
         <nav className="desktop-nav" aria-label="Departments">
-          <a href="/women">WOMEN</a>
-          <a href="/men">MEN</a>
-          <a href="/shop">SHOP ALL</a>
+          <Link to="/women">WOMEN</Link>
+          <Link to="/men">MEN</Link>
+          <Link to="/shop">SHOP ALL</Link>
         </nav>
 
-        <a className="brand" href="/" aria-label="CUT THEORY home">
+        <Link className="brand" to="/" aria-label="CUT THEORY home">
           CUT THEORY
-        </a>
+        </Link>
 
         <div className="nav-right">
           <button aria-label={`View ${savedCount} saved pieces`} className="saved-nav">

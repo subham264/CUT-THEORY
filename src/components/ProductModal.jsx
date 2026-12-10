@@ -45,7 +45,14 @@ export default function ProductModal({ product, onClose, onAddToBag }) {
             aria-pressed={zoomed}
             onClick={() => setZoomed((z) => !z)}
           >
-            <img alt={`${product.name} — ${current.label} view`} src={current.src} />
+            <img
+              alt={`${product.name} — ${current.label} view`}
+              src={current.src}
+              onError={(e) => {
+                e.target.style.display = "none";
+                e.target.parentElement.style.background = product.colorHex;
+              }}
+            />
             <span className="zoom-label">
               <ZoomIn size={17} /> EXPLORE THE DETAILS
             </span>
@@ -77,7 +84,15 @@ export default function ProductModal({ product, onClose, onAddToBag }) {
                   setViewIndex(i);
                 }}
               >
-                <img alt="" loading="lazy" src={view.src} />
+                <img
+                  alt=""
+                  loading="lazy"
+                  src={view.src}
+                  onError={(e) => {
+                    e.target.style.display = "none";
+                    e.target.parentElement.style.background = product.colorHex;
+                  }}
+                />
                 <span>{view.label}</span>
               </button>
             ))}

@@ -1,18 +1,13 @@
 import { useEffect, useState } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import useLenis from "./hooks/useLenis.js";
 import LoadingScreen from "./components/LoadingScreen.jsx";
 import CustomCursor from "./components/CustomCursor.jsx";
 import PageProgress from "./components/PageProgress.jsx";
 import Header from "./components/Header.jsx";
 import MenuOverlay from "./components/MenuOverlay.jsx";
-import Hero from "./components/Hero.jsx";
-import Marquee from "./components/Marquee.jsx";
-import Manifesto from "./components/Manifesto.jsx";
-import Collection from "./components/Collection.jsx";
-import EditorialCut from "./components/EditorialCut.jsx";
-import Story from "./components/Story.jsx";
-import Feature from "./components/Feature.jsx";
-import Newsletter from "./components/Newsletter.jsx";
+import Home from "./components/Home.jsx";
+import CatalogPage from "./components/CatalogPage.jsx";
 import Footer from "./components/Footer.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import ProductModal from "./components/ProductModal.jsx";
@@ -20,6 +15,7 @@ import ProductModal from "./components/ProductModal.jsx";
 export default function App() {
   useLenis();
 
+  const location = useLocation();
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -32,6 +28,12 @@ export default function App() {
     const timer = setTimeout(() => setLoading(false), 900);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setActiveProduct(null);
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   const anyOverlayOpen = menuOpen || cartOpen || Boolean(activeProduct);
   useEffect(() => {
@@ -91,14 +93,52 @@ export default function App() {
         />
 
         <main>
-          <Hero />
-          <Marquee paused={motionPaused} onTogglePaused={() => setMotionPaused((p) => !p)} />
-          <Manifesto />
-          <Collection savedIds={savedIds} onToggleSave={toggleSave} onOpenProduct={setActiveProduct} />
-          <EditorialCut />
-          <Story />
-          <Feature />
-          <Newsletter />
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Home
+                  motionPaused={motionPaused}
+                  onToggleMotionPaused={() => setMotionPaused((p) => !p)}
+                  savedIds={savedIds}
+                  onToggleSave={toggleSave}
+                  onOpenProduct={setActiveProduct}
+                />
+              }
+            />
+            <Route
+              path="/shop"
+              element={
+                <CatalogPage
+                  savedIds={savedIds}
+                  onToggleSave={toggleSave}
+                  onOpenProduct={setActiveProduct}
+                />
+              }
+            />
+            <Route
+              path="/women"
+              element={
+                <CatalogPage
+                  department="Women"
+                  savedIds={savedIds}
+                  onToggleSave={toggleSave}
+                  onOpenProduct={setActiveProduct}
+                />
+              }
+            />
+            <Route
+              path="/men"
+              element={
+                <CatalogPage
+                  department="Men"
+                  savedIds={savedIds}
+                  onToggleSave={toggleSave}
+                  onOpenProduct={setActiveProduct}
+                />
+              }
+            />
+          </Routes>
         </main>
 
         <Footer />

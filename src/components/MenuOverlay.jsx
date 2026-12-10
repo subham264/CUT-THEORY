@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { X, ArrowUpRight } from "lucide-react";
 
 const LINKS = [
@@ -7,7 +8,7 @@ const LINKS = [
 ];
 
 const QUICK_LINKS = [
-  { number: "01", label: "SHOP ALL", href: "/shop" },
+  { number: "01", label: "SHOP ALL", href: "/shop", internal: true },
   { number: "02", label: "THE MANIFESTO", href: "/#manifesto" },
   { number: "03", label: "OUR STORY", href: "/#story" },
   { number: "04", label: "GET IN TOUCH", href: "/#newsletter" },
@@ -46,15 +47,21 @@ export default function MenuOverlay({ open, onClose }) {
 
       <div className="menu-links">
         {LINKS.map((link) => (
-          <a key={link.href} href={link.href}>
+          <Link key={link.href} to={link.href} onClick={onClose}>
             {link.label} <ArrowUpRight size={24} />
-          </a>
+          </Link>
         ))}
-        {QUICK_LINKS.map((link) => (
-          <a key={link.href} href={link.href} onClick={onClose}>
-            <span>{link.number}</span> {link.label} <ArrowUpRight size={24} />
-          </a>
-        ))}
+        {QUICK_LINKS.map((link) =>
+          link.internal ? (
+            <Link key={link.href} to={link.href} onClick={onClose}>
+              <span>{link.number}</span> {link.label} <ArrowUpRight size={24} />
+            </Link>
+          ) : (
+            <a key={link.href} href={link.href} onClick={onClose}>
+              <span>{link.number}</span> {link.label} <ArrowUpRight size={24} />
+            </a>
+          )
+        )}
       </div>
 
       <p>FOR THE FEELING. FOR THE FUTURE.</p>

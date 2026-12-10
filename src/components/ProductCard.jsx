@@ -40,6 +40,10 @@ export default function ProductCard({ product, saved, onToggleSave, onView, onQu
           loading="lazy"
           src={product.modelImage ?? product.image}
           style={{ objectPosition: OBJECT_POSITION[product.slug] ?? "50% 50%" }}
+          onError={(e) => {
+            e.target.style.display = "none";
+            e.target.parentElement.style.background = product.colorHex;
+          }}
         />
         <span className="product-quick">
           VIEW PIECE <ArrowUpRight size={16} />
