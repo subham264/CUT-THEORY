@@ -98,6 +98,7 @@ export default function App() {
               path="/"
               element={
                 <Home
+                  loaded={!loading}
                   motionPaused={motionPaused}
                   onToggleMotionPaused={() => setMotionPaused((p) => !p)}
                   savedIds={savedIds}
